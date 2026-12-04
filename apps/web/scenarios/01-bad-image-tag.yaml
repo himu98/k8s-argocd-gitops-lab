@@ -1,0 +1,11 @@
+# Scenario 01: a release points at an image tag that does not exist.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  template:
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27.99-does-not-exist

@@ -1,0 +1,14 @@
+# Scenario 02: the readiness probe checks a path the app does not serve.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  template:
+    spec:
+      containers:
+        - name: web
+          readinessProbe:
+            httpGet:
+              path: /healthz-missing
+              port: http

@@ -1,0 +1,15 @@
+# Scenario 04: the pod asks for more CPU than any node has.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  template:
+    spec:
+      containers:
+        - name: web
+          resources:
+            requests:
+              cpu: "64"
+            limits:
+              cpu: "64"

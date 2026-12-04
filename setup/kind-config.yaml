@@ -1,0 +1,13 @@
+# kind cluster for the GitOps lab: one control-plane node and one worker.
+# Port 30080 on the cluster is mapped to http://localhost:8081 on Windows,
+# so the demo web app can be opened in a browser without port-forwarding.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: gitops-lab
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 30080
+        hostPort: 8081
+        protocol: TCP
+  - role: worker

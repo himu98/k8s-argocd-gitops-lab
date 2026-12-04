@@ -1,0 +1,11 @@
+# Scenario 03: the container exits on start because of a missing setting.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  template:
+    spec:
+      containers:
+        - name: web
+          command: ["sh", "-c", "echo 'FATAL: required setting APP_MODE is not set' >&2; exit 1"]
